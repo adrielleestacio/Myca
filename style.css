@@ -1,0 +1,1023 @@
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #FF69B4 0%, #FF1493 15%, #FFB6C1 30%, #87CEEB 50%, #90EE90 70%, #98D8C8 100%);
+    z-index: -1;
+    filter: pixelate(8px);
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+/* Pages */
+.page {
+    display: none;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+}
+
+.page.active {
+    display: flex;
+}
+
+/* Background for Page 1 */
+#page1 {
+    background: url('images/bg2.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+/* Background for Page 2 */
+#page2 {
+    background: url('images/bg2.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+/* Background for Page 3 */
+#page3 {
+    background: url('images/bg2.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+/* Background for Page 4 */
+#page4 {
+    background: url('images/bg2.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.camera-layer {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    border-radius: 8px;
+    border: 8px solid rgba(255, 182, 217, 0.95);
+    box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.35);
+    transition: transform 420ms cubic-bezier(.2, .9, .2, 1), opacity 320ms ease, filter 320ms ease;
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    filter: contrast(0.95) saturate(0.95);
+    will-change: transform, opacity, filter;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* Staggered animated positions will be applied when .animate is active */
+.camera-modal-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1500px;
+    width: 300%;
+    position: relative;
+}
+
+.camera-modal-content.animate .layer-1 {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 1;
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+    transition-delay: 0ms;
+}
+
+.camera-modal-content.animate .layer-2 {
+    grid-column: 2;
+    grid-row: 1;
+    z-index: 2;
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+    transition-delay: 40ms;
+}
+
+.camera-modal-content.animate .layer-3 {
+    grid-column: 3;
+    grid-row: 1;
+    z-index: 3;
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+    transition-delay: 80ms;
+}
+
+.camera-modal-content.animate .layer-4 {
+    grid-column: 1;
+    grid-row: 2;
+    z-index: 4;
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+    transition-delay: 120ms;
+}
+
+.camera-modal-content.animate .layer-5 {
+    grid-column: 2;
+    grid-row: 2;
+    z-index: 5;
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+    transition-delay: 160ms;
+}
+
+.camera-modal-content.animate .layer-6 {
+    grid-column: 3;
+    grid-row: 2;
+    z-index: 6;
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+    transition-delay: 200ms;
+}
+
+
+
+/* Film-frame vignette */
+.camera-modal-content::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    pointer-events: none;
+    z-index: 9;
+}
+
+/* Subtle chromatic aberration on top layer */
+.camera-modal-content.animate .layer-6 {
+    filter: contrast(1.03) saturate(1.06) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+
+/* Active layer brought to front */
+.camera-layer.active {
+    z-index: 20;
+    transform: translate(0,0) scale(1.1) rotate(0deg);
+    opacity: 1;
+    filter: contrast(1.1) saturate(1.1) brightness(1.05);
+}
+
+/* Exit button */
+.exit-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #FF69B4;
+    color: white;
+    border: 2px solid #FF1493;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    cursor: pointer;
+    z-index: 130;
+    transition: all 0.2s;
+}
+
+.exit-button:hover {
+    background-color: #FF1493;
+    transform: scale(1.05);
+}
+
+.meme-text {
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.meme-text span {
+    margin: 0 5px;
+}
+
+/* Dialog Box */
+.dialog-box {
+    background: #E8E8E8;
+    border: 4px solid #FFB6D9;
+    box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.2), 12px 12px 0px rgba(255, 105, 180, 0.3);
+    max-width: 400px;
+    width: 90%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dialog-header {
+    background: linear-gradient(90deg, #FFB6D9, #FF69B4);
+    padding: 8px 12px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.dialog-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.dialog-buttons span {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.minimize-btn {
+    background-color: #FFD700;
+}
+
+.maximize-btn {
+    background-color: #90EE90;
+}
+
+.close-btn {
+    background-color: #FF6B6B;
+}
+
+.dialog-content {
+    padding: 30px;
+    text-align: center;
+    background-color: #D4D4D4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.dialog-icon {
+    font-size: 60px;
+    line-height: 1;
+}
+
+.heart-icon {
+    filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.2));
+}
+
+.error-icon {
+    filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.2));
+}
+
+.cry-icon {
+    filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.2));
+}
+
+.dialog-text {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    line-height: 1.4;
+}
+
+.dialog-buttons-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.dialog-button {
+    padding: 8px 20px;
+    border: 2px solid #999;
+    background-color: #E8E8E8;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 12px;
+    min-width: 70px;
+    transition: all 0.1s;
+}
+
+.dialog-button:active {
+    transform: scale(0.98);
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.dialog-button:hover {
+    background-color: #F0F0F0;
+}
+
+.yes-btn,
+.start-btn,
+.ok-btn {
+    background-color: #C8B8D8;
+}
+
+.no-btn,
+.ignore-btn {
+    background-color: #B8C8D8;
+}
+
+/* Loading Bar */
+.loading-bar {
+    width: 150px;
+    height: 20px;
+    border: 3px solid #333;
+    background-color: #E8E8E8;
+    position: relative;
+    overflow: hidden;
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.3);
+}
+
+.loading-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FF69B4, #FF1493);
+    box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.2);
+    image-rendering: pixelated;
+    transition: width 0.5s ease;
+}
+
+.tap-text {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+/* Tap Button */
+.tap-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.1s;
+}
+
+.tap-button:hover {
+    transform: scale(1.05);
+}
+
+.tap-button:active {
+    transform: scale(0.98);
+}
+
+.tap-button:focus {
+    outline: none;
+}
+
+/* Shake Animation for No/Ignore Buttons */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-5px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+.shake {
+    animation: shake 0.5s;
+}
+
+/* Digital Love Page */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.digital-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 60px;
+    font-weight: 900;
+    color: #FF1493;
+    text-shadow:
+        3px 3px 0px #FFB6D9,
+        6px 6px 0px rgba(0, 0, 0, 0.3),
+        -2px -2px 0px rgba(255, 182, 217, 0.5),
+        2px 2px 0px rgba(255, 105, 180, 0.4);
+    line-height: 1;
+    letter-spacing: 3px;
+    filter: contrast(1.2) brightness(1.1);
+}
+
+.start-button {
+    padding: 12px 40px;
+    border: 3px solid #999;
+    background-color: #E8E8E8;
+    color: #333;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.1s;
+    min-width: 120px;
+}
+
+.start-button:active {
+    transform: scale(0.98);
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.start-button:hover {
+    background-color: #F0F0F0;
+}
+
+/* Page 5 Background - Mountains and Clouds */
+#page5 {
+    background: url('images/bg.jpg'), linear-gradient(180deg,
+            #87CEEB 0%,
+            #87CEEB 40%,
+            #98D8C8 40%,
+            #98D8C8 100%);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+}
+
+#page5::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        /* Mountains */
+        polygon(0 60%, 15% 45%, 30% 55%, 45% 35%, 60% 50%, 75% 40%, 90% 55%, 100% 45%, 100% 100%, 0 100%),
+        polygon(0 70%, 20% 50%, 40% 65%, 60% 40%, 80% 60%, 100% 50%, 100% 100%, 0 100%),
+        /* Clouds */
+        ellipse(100px 40px at 20% 25%),
+        ellipse(80px 35px at 35% 20%),
+        ellipse(100px 40px at 70% 30%),
+        ellipse(90px 35px at 85% 25%);
+    background-color: transparent;
+    background-size: 100% 100%;
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    filter: pixelate(6px);
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#page5 .main-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Page 6 Background */
+#page6 {
+    background: url('images/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Icons Page */
+.icons-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.icon-box {
+    width: 110px;
+    height: 110px;
+    background: linear-gradient(135deg, #E8E8E8 0%, #D0D0D0 100%);
+    border: 4px solid #999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 64px;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    position: relative;
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+    filter: pixelate(2px) contrast(1.1);
+}
+
+.countdown-timer {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    line-height: 1.2;
+    text-align: center;
+    color: #FFD700;
+    text-shadow: 1px 1px 0px #FF1493, 2px 2px 0px rgba(0, 0, 0, 0.5);
+    animation: countdownGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes countdownGlow {
+    from {
+        text-shadow: 1px 1px 0px #FF1493, 2px 2px 0px rgba(0, 0, 0, 0.5);
+    }
+    to {
+        text-shadow: 1px 1px 0px #FF1493, 2px 2px 0px rgba(0, 0, 0, 0.5), 0 0 10px #FFD700;
+    }
+}
+
+.icon-box::before {
+    display: none;
+}
+
+.mail-icon,
+.camera-icon,
+.question-icon {
+    transition: all 0.1s;
+}
+
+.icon-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 4px 6px 0px rgba(0, 0, 0, 0.3);
+}
+
+/* Camera Modal */
+.camera-modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s;
+}
+
+.camera-modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Mail Modal */
+.mail-modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s;
+}
+
+.mail-modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.mail-modal-content {
+    background-color: #2a2a2a;
+    padding: 0;
+    border-radius: 20px;
+    border: 12px solid #1a1a1a;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 0, 0, 0.4);
+    max-width: 500px;
+    width: 85%;
+    max-height: 75vh;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 9/16;
+    display: flex;
+    flex-direction: column;
+}
+
+.mail-modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 25px;
+    background: #1a1a1a;
+    border-radius: 15px 15px 0 0;
+    z-index: 10;
+}
+
+.mail-modal-content::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 8px;
+    background: #000;
+    border-radius: 0 0 8px 8px;
+    z-index: 10;
+}
+
+.mail-letter {
+    padding: 40px;
+    overflow-y: auto;
+    background-color: #fff;
+    margin-top: 25px;
+    flex: 1;
+}
+
+.mail-modal-content.pixelize {
+    filter: none;
+}
+
+.mail-modal-content.pixelize .mail-letter {
+    filter: pixelate(3px) contrast(1.1) brightness(0.98);
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+    background-image:
+        repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.03) 0px,
+            rgba(0, 0, 0, 0.03) 1px,
+            transparent 1px,
+            transparent 2px);
+    background-size: 100% 2px;
+}
+
+.mail-close {
+    color: #666;
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+    z-index: 11;
+}
+
+.mail-close:hover,
+.mail-close:focus {
+    color: #000;
+}
+
+
+.mail-letter {
+    font-family: 'Press Start 2P', cursive;
+    color: #333;
+    line-height: 1.8;
+    font-size: 10px;
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.mail-letter h2 {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #FF1493;
+    font-weight: bold;
+    font-family: 'Press Start2P', cursive;
+    letter-spacing: 1px;
+}
+
+.mail-letter p {
+    margin-bottom: 15px;
+    text-align: left;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+}
+
+/* Music Modal */
+.music-modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s;
+}
+
+.music-modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.music-modal-content {
+    background-color: #121212;
+    padding: 20px;
+    border-radius: 20px;
+    border: 12px solid #FF69B4;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 0, 0, 0.4);
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    color: #fff;
+}
+
+.music-modal-content.pixelize {
+    filter: pixelate(3px) contrast(1.1) brightness(0.98);
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.music-modal-content.minimized {
+    max-height: 100px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.music-modal-content.minimized .song-list,
+.music-modal-content.minimized .current-song-display,
+.music-modal-content.minimized .lyrics {
+    display: none;
+}
+
+.music-modal-content.minimized .music-header {
+    margin-bottom: 0;
+}
+
+.music-minimize {
+    color: #666;
+    position: absolute;
+    top: 10px;
+    right: 45px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+    z-index: 11;
+}
+
+.music-minimize:hover,
+.music-minimize:focus {
+    color: #fff;
+}
+
+.music-close {
+    color: #666;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+    z-index: 11;
+}
+
+.music-close:hover,
+.music-close:focus {
+    color: #fff;
+}
+
+.music-header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.music-header h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 16px;
+    color: #1DB954;
+    margin: 0;
+}
+
+.song-list {
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.song-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 5px;
+}
+
+.song-item:hover {
+    background-color: #282828;
+}
+
+.song-item.active {
+    background-color: #1DB954;
+    color: #fff;
+}
+
+.song-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.song-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    font-weight: bold;
+    color: inherit;
+}
+
+.song-artist {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    color: #b3b3b3;
+}
+
+.song-duration {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    color: #b3b3b3;
+}
+
+.current-song-display {
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.current-song-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.current-song-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.current-song-artist {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+    color: #b3b3b3;
+}
+
+.music-player {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    background-color: #1a1a1a;
+    border-radius: 10px;
+}
+
+.music-control {
+    background-color: #FF69B4;
+    border: 2px solid #FF1493;
+    color: white;
+    font-size: 20px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.music-control:hover {
+    background-color: #FF1493;
+    transform: scale(1.05);
+}
+
+.music-control:active {
+    transform: scale(0.95);
+}
+
+.music-control.playing {
+    background-color: #1DB954;
+    border-color: #1ED760;
+    box-shadow: 0 0 20px rgba(29, 185, 84, 0.5);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 20px rgba(29, 185, 84, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(29, 185, 84, 0.8);
+    }
+    100% {
+        box-shadow: 0 0 20px rgba(29, 185, 84, 0.5);
+    }
+}
+
+.lyrics {
+    background-color: #1a1a1a;
+    padding: 15px;
+    border-radius: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    line-height: 1.6;
+    color: #fff;
+    filter: pixelate(2px) contrast(1.1);
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.lyrics p {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .meme-text {
+        font-size: 16px;
+        top: 20px;
+    }
+
+    .dialog-box {
+        margin: 0 10px;
+    }
+
+    .dialog-content {
+        padding: 20px;
+    }
+
+    .dialog-icon {
+        font-size: 48px;
+    }
+
+    .digital-title {
+        font-size: 48px;
+    }
+
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        font-size: 40px;
+    }
+
+    .icons-container {
+        gap: 20px;
+    }
+
+    .mail-modal-content {
+        padding: 20px;
+        max-width: 90%;
+    }
+
+    .mail-letter {
+        font-size: 12px;
+    }
+
+    .mail-letter h2 {
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Love</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Main Background -->
+    <div class="background"></div>
+
+    <!-- Page 1: Darling Dialog -->
+    <div id="page1" class="page active">
+        <div class="dialog-box">
+            <div class="dialog-header">
+                <div class="dialog-buttons">
+                    <span class="minimize-btn"></span>
+                    <span class="maximize-btn"></span>
+                    <span class="close-btn"></span>
+                </div>
+            </div>
+            <div class="dialog-content">
+                <div class="dialog-icon heart-icon">❤️</div>
+                <div class="dialog-text">Darling,<br>will you open this?</div>
+                <div class="dialog-buttons-group">
+                    <button class="dialog-button yes-btn" onclick="goToPage4()">Yes</button>
+                    <button class="dialog-button no-btn" onclick="goToPage2()">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Error Dialog -->
+    <div id="page2" class="page">
+        <div class="dialog-box">
+            <div class="dialog-header">
+                <div class="dialog-buttons">
+                    <span class="minimize-btn"></span>
+                    <span class="maximize-btn"></span>
+                    <span class="close-btn"></span>
+                </div>
+            </div>
+            <div class="dialog-content">
+                <div class="dialog-icon error-icon">⚠️</div>
+                <div class="dialog-text">OOOPS ERROR!<br>Open it, please.</div>
+                <div class="dialog-buttons-group">
+                    <button class="dialog-button start-btn" onclick="goToPage4()">Start</button>
+                    <button class="dialog-button ignore-btn" onclick="goToPage3()">Ignore</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Chance Dialog -->
+    <div id="page3" class="page">
+        <div class="dialog-box">
+            <div class="dialog-header">
+                <div class="dialog-buttons">
+                    <span class="minimize-btn"></span>
+                    <span class="maximize-btn"></span>
+                    <span class="close-btn"></span>
+                </div>
+            </div>
+            <div class="dialog-content">
+                <div class="dialog-icon cry-icon">😭</div>
+                <div class="dialog-text">Are you sure about that?<br>Give me a chance.</div>
+                <div class="dialog-buttons-group">
+                    <button class="dialog-button ok-btn" onclick="goToPage4()">Ok</button>
+                    <button class="dialog-button no-btn" onclick="goToPage2()">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Loading -->
+    <div id="page4" class="page">
+        <div class="dialog-box">
+            <div class="dialog-header">
+                <div class="dialog-buttons">
+                    <span class="minimize-btn"></span>
+                    <span class="maximize-btn"></span>
+                    <span class="close-btn"></span>
+                </div>
+            </div>
+            <div class="dialog-content">
+                <button class="tap-button" onclick="tapToLoad()">
+                    <div class="loading-bar">
+                        <div class="loading-fill"></div>
+                    </div>
+                    <div class="tap-text">TAP TO LOAD</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Digital Love -->
+    <div id="page5" class="page">
+        <div class="page5-background">
+            <div class="mountains"></div>
+            <div class="clouds cloud1"></div>
+            <div class="clouds cloud2"></div>
+            <div class="clouds cloud3"></div>
+        </div>
+        <div class="main-content">
+            <h1 class="digital-title">DIGITAL<br>LOVE</h1>
+            <button class="start-button" onclick="goToPage6()">Start</button>
+        </div>
+    </div>
+
+    <!-- Page 6: Icons -->
+    <div id="page6" class="page">
+        <div class="icons-container">
+            <div class="icon-box mail-icon" onclick="showMailContent()">✉</div>
+            <div id="cameraIcon" class="icon-box camera-icon" onclick="showCameraPreview()">📷</div>
+            <div class="icon-box music-icon" onclick="showMusicModal()">♪</div>
+            <div class="icon-box question-icon">?</div>
+        </div>
+    </div>
+
+    <!-- Mail Modal -->
+    <div id="mailModal" class="mail-modal">
+        <div class="mail-modal-content">
+            <span class="mail-close" onclick="closeMailModal()">&times;</span>
+            <div class="mail-letter">
+                <h2>Love,</h2>
+                <p>I don't really have a reason for writing this-I just felt like it. Sometimes, you pop into my mind
+                    out of nowhere, and it makes me smile. You have this way of making things feel a little lighter,
+                    even without trying. I guess I just wanted to say that you matter, and I appreciate you more than I
+                    probably say. Your kindness and the way you see the world inspire me every day. I find myself looking forward to our conversations and the little moments we share.</p>
+                <p>There's no big occasion or special moment behind this, just a small thought that turned into words. I
+                    hope this somehow reaches you on a calm day, maybe one that needs a little warmth. You deserve to
+                    know that someone's thinking of you just because. Take care, and remember that you're loved more than you know.</p>
+                <p>Then nag papasalamat din ako na pumayag ka magpaligaw saken, wag ka mag aalala aalagaan kita hanggang sa pag tagal natin just like i said yesterday also mamahalin kita araw araw.
+                    This thing is one of my Love Language so wag ka mag tataka or ma cri-cringe man sa ganto HAHAHAHAH madami kapa makikita saken throughout sa pag sasama natin araw araw. 
+                </p>
+                <p>I LOVE YOU!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Modal -->
+    <div id="cameraModal" class="camera-modal">
+        <div class="camera-modal-content">
+            <button class="exit-button" onclick="exitToPage6()">Exit</button>
+            <div class="camera-layer layer-1" onclick="bringToFront(this)" style="background-image: url('images/pic1.png');"></div>
+            <div class="camera-layer layer-2" onclick="bringToFront(this)" style="background-image: url('images/pic2.png');"></div>
+            <div class="camera-layer layer-3" onclick="bringToFront(this)" style="background-image: url('images/pic3.png');"></div>
+            <div class="camera-layer layer-4" onclick="bringToFront(this)" style="background-image: url('images/pic4.png');"></div>
+            <div class="camera-layer layer-5" onclick="bringToFront(this)" style="background-image: url('images/pic5.png');"></div>
+            <div class="camera-layer layer-6" onclick="bringToFront(this)" style="background-image: url('images/pic6.png');"></div>
+        </div>
+    </div>
+
+    <!-- Music Modal -->
+    <div id="musicModal" class="music-modal">
+        <div class="music-modal-content">
+            <span class="music-minimize" onclick="minimizeMusicModal()">—</span>
+            <span class="music-close" onclick="closeMusicModal()">&times;</span>
+            <div class="music-header">
+                <h2>Music Player</h2>
+            </div>
+            <div class="song-list">
+                <div class="song-item active" onclick="loadSong(0)">
+                    <div class="song-info">
+                        <span class="song-title">Gayuma</span>
+                        <span class="song-artist">Abra ft. Thyro & Jeriko Aguilar</span>
+                    </div>
+                    <span class="song-duration">3:45</span>
+                </div>
+                <div class="song-item" onclick="loadSong(1)">
+                    <div class="song-info">
+                        <span class="song-title">Who Knows</span>
+                        <span class="song-artist">Daniel Caesar</span>
+                    </div>
+                    <span class="song-duration">4:12</span>
+                </div>
+                <div class="song-item" onclick="loadSong(2)">
+                    <div class="song-info">
+                        <span class="song-title">Ikaw Lang</span>
+                        <span class="song-artist">kiyo</span>
+                    </div>
+                    <span class="song-duration">3:28</span>
+                </div>
+                <div class="song-item" onclick="loadSong(3)">
+                    <div class="song-info">
+                        <span class="song-title">Panaginip</span>
+                        <span class="song-artist">nicole</span>
+                    </div>
+                    <span class="song-duration">4:05</span>
+                </div>
+                <div class="song-item" onclick="loadSong(4)">
+                    <div class="song-info">
+                        <span class="song-title">When I Met You</span>
+                        <span class="song-artist">APO Hiking Society</span>
+                    </div>
+                    <span class="song-duration">3:52</span>
+                </div>
+                <div class="song-item" onclick="loadSong(5)">
+                    <div class="song-info">
+                        <span class="song-title">You're Gonna Live Forever in Me</span>
+                        <span class="song-artist">John Mayer</span>
+                    </div>
+                    <span class="song-duration">4:18</span>
+                </div>
+            </div>
+            <div class="current-song-display">
+                <div class="current-song-info">
+                    <span class="current-song-title">Gayuma</span>
+                    <span class="current-song-artist">Abra ft. Thyro & Jeriko Aguilar</span>
+                </div>
+                <div class="music-player">
+                    <button class="music-control" onclick="previousSong()">⏮</button>
+                    <button class="music-control play-pause" onclick="togglePlayPause()">▶</button>
+                    <button class="music-control" onclick="nextSong()">⏭</button>
+                </div>
+            </div>
+            <div class="lyrics">
+                <p>♪ Gayuma ♪</p>
+                <p>Sa unang tingin, agad na nahulog</p>
+                <p>Sa iyong mga mata, parang may himala</p>
+                <p>Di ko alam kung bakit, biglang nagbago ang mundo</p>
+                <p>Sa tuwing ngumingiti ka, parang may gayuma</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
